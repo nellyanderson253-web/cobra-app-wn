@@ -41,7 +41,33 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Toast -->
-  <div id="app-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-extrabold shadow-xl border border-emerald-400/50"></div>
+  <div id="app-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-extrabold shadow-xl border border-emerald-400/50"></div>
+
+  <!-- ==================== FULL BLOCK OVERLAY (REAL-TIME LOCK) ==================== -->
+  <div id="blocked-overlay" class="hidden fixed inset-0 z-[55] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl border-4 border-red-500 shadow-2xl overflow-hidden text-center">
+      <div class="bg-red-600 text-white px-6 py-5">
+        <div class="text-5xl mb-2">🚫</div>
+        <h2 class="text-xl font-extrabold">መለያኹም ታግዱ ኣሎ!</h2>
+        <p class="text-xs text-red-100 font-bold mt-1">ብኣድሚን ናይ ኮብራ (Cobra) ተኣጊዱ</p>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="rounded-2xl bg-red-50 border border-red-200 p-3.5 text-sm font-extrabold text-red-900">
+          ምኽንያት: <span id="blocked-overlay-reason">ክፍያ/ስርዓት ኣይተረጋገፀን</span>
+        </div>
+        <p class="text-xs font-bold text-slate-600">
+          ክሳብ ኣድሚን ዝኸፍቶ ምፅሓፍ፣ ፅዕነት ምልኣኽ ወይ ፅዕነት ምውሳድ ኣይትኽእሉን። ንምፍታሕ በዚ ታሕቲ ዘሎ ኣካውንት ንግድ ባንክ ክፍያ ፈፂምኩም ኣድሚን ኣዘራርቡ።
+        </p>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs font-extrabold text-[#065f46]">
+          CBE: <span class="select-all">1000399839479</span> (ወልደብርሃን አዛዝ)
+          <button type="button" onclick="copyText('1000399839479')" class="underline ml-2">ኮፒ</button>
+        </div>
+        <button type="button" onclick="promptUserPhoneCheck()" class="tap-btn w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">
+          ካልእ ስልኪ ቁፅሪ ኣረጋግፅ
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== COMPACT HEADER ==================== -->
   <header class="sticky top-0 z-30 bg-[#064e3b]/95 backdrop-blur text-white border-b-2 border-[#d97706] shadow-md">
@@ -85,10 +111,10 @@
   <!-- ==================== MAIN CONTENT ==================== -->
   <main class="flex-1 w-full max-w-4xl mx-auto px-3 sm:px-4 py-4 space-y-4">
 
-    <!-- User Status Banner -->
-    <div id="user-status-banner" class="hidden rounded-xl border px-3.5 py-2.5 text-xs font-extrabold flex items-center justify-between gap-2">
+    <!-- Real-Time User Status Banner (Warning / Blocked) -->
+    <div id="user-status-banner" class="hidden rounded-2xl border-2 px-4 py-3 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2 shadow-sm">
       <div id="user-status-text"></div>
-      <button type="button" onclick="promptUserPhoneCheck()" class="px-2.5 py-1 rounded-md bg-white text-slate-900 border border-slate-200">ስልኪ ቀይር</button>
+      <button type="button" onclick="promptUserPhoneCheck()" class="px-2.5 py-1 rounded-lg bg-white text-slate-900 border border-slate-300 text-xs">ስልኪ ቀይር</button>
     </div>
 
     <!-- ==================== TAB 1: POST A LOAD ==================== -->
@@ -146,7 +172,7 @@
           <input id="pickup" type="text" placeholder="📍 መበገሲ *" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold" />
           <input id="dropoff" type="text" placeholder="🏁 መብፅሒ *" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold" />
           <input id="shipper-name" type="text" placeholder="👤 ሙሉእ ስም *" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold" />
-          <input id="shipper-phone" type="tel" placeholder="📞 09... *" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-extrabold" />
+          <input id="shipper-phone" type="tel" oninput="onPhoneTyped(this.value)" placeholder="📞 09... *" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-extrabold" />
         </div>
 
         <!-- Compact Fee & Copy Strip -->
@@ -157,7 +183,7 @@
           </label>
           <span class="cbe-pill">
             CBE 1000399839479
-            <button type="button" onclick="copyText('1000399839479')" class="underline ml-1">Copy</button>
+            <button type="button" onclick="copyText('1000399839479')" class="underline ml-1">ኮፒ</button>
           </span>
         </div>
 
@@ -187,7 +213,7 @@
           </div>
           <span class="cbe-pill">
             CBE 1000399839479
-            <button type="button" onclick="copyText('1000399839479')" class="underline">Copy</button>
+            <button type="button" onclick="copyText('1000399839479')" class="underline">ኮፒ</button>
           </span>
         </div>
 
@@ -233,7 +259,7 @@
         <form id="driver-reg-form" novalidate class="p-4 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <input id="driver-name" type="text" placeholder="ሙሉእ ስም *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold" />
-            <input id="driver-phone" type="tel" placeholder="ስልኪ (09...) *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-extrabold" />
+            <input id="driver-phone" type="tel" oninput="onPhoneTyped(this.value)" placeholder="ስልኪ (09...) *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-extrabold" />
             <select id="driver-vehicle" onchange="updateDriverRegFee()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
               <option value="">ዓይነት መኪና...</option>
               <option value="ሞተር ሳይክል">🏍️ ሞተር ሳይክል — 50</option>
@@ -263,7 +289,7 @@
               <input id="driver-fee-agree" type="checkbox" class="w-4 h-4 accent-[#065f46]" />
               <span>50/50 ክፍያ እስማማዕ እየ</span>
             </label>
-            <span class="cbe-pill">CBE 1000399839479 <button type="button" onclick="copyText('1000399839479')" class="underline">Copy</button></span>
+            <span class="cbe-pill">CBE 1000399839479 <button type="button" onclick="copyText('1000399839479')" class="underline">ኮፒ</button></span>
           </div>
 
           <div id="driver-form-error" class="hidden rounded-xl p-2.5 bg-red-50 border border-red-300 text-red-900 text-xs font-extrabold"><span id="driver-form-error-text"></span></div>
@@ -295,7 +321,7 @@
         <form id="shipper-reg-form" novalidate class="p-4 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <input id="reg-shipper-name" type="text" placeholder="ሙሉእ ስም *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold" />
-            <input id="reg-shipper-phone" type="tel" placeholder="ስልኪ (09...) *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-extrabold" />
+            <input id="reg-shipper-phone" type="tel" oninput="onPhoneTyped(this.value)" placeholder="ስልኪ (09...) *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-extrabold" />
             <select id="reg-shipper-city" onchange="toggleCustomCityInput('reg-shipper-city', 'shipper-custom-city-wrap')" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
               <option value="">ከተማ...</option>
               <option value="መቐለ">መቐለ</option>
@@ -316,7 +342,7 @@
               <input id="shipper-reg-fee-agree" type="checkbox" class="w-4 h-4 accent-[#065f46]" />
               <span>50/50 ክፍያ እስማማዕ እየ</span>
             </label>
-            <span class="cbe-pill">CBE 1000399839479 <button type="button" onclick="copyText('1000399839479')" class="underline">Copy</button></span>
+            <span class="cbe-pill">CBE 1000399839479 <button type="button" onclick="copyText('1000399839479')" class="underline">ኮፒ</button></span>
           </div>
 
           <div id="shipper-form-error" class="hidden rounded-xl p-2.5 bg-red-50 border border-red-300 text-red-900 text-xs font-extrabold"><span id="shipper-form-error-text"></span></div>
@@ -360,16 +386,13 @@
       measurementId: "G-V5Z8ZDBYMX"
     };
 
-    const CBE_BANK_NAME = 'የኢትዮጵያ ንግድ ባንክ (CBE)';
     const CBE_ACCOUNT_HOLDER = 'ወልደብርሃን አዛዝ';
     const CBE_ACCOUNT_NUMBER = '1000399839479';
-
     const VEHICLE_FEES = {
       'ሞተር ሳይክል': 50, 'ባጃጅ': 100, 'ሃይስ': 200,
       'ኣይሱዙ': 300, 'ሲኖ ትራክ': 400, 'ተሳቢ': 500
     };
     const SHIPPER_FEE = 100;
-
     const BASE_CITIES = ['መቐለ', 'ሽረ', 'ዓዲግራት', 'መኾኒ', 'ኣላማጣ'];
     const ALL_VEHICLES = ['ሞተር ሳይክል', 'ባጃጅ', 'ሃይስ', 'ኣይሱዙ', 'ሲኖ ትራክ', 'ተሳቢ'];
     const VEHICLE_ICONS = {
@@ -389,6 +412,35 @@
     function getSavedPhone() { try { return normPhone(localStorage.getItem('cobra_user_phone') || ''); } catch { return ''; } }
     function savePhone(p) { try { if (p) localStorage.setItem('cobra_user_phone', normPhone(p)); } catch {} }
 
+    function findUserByPhone(phone) {
+      const p = normPhone(phone);
+      if (!p) return null;
+      return [...allDrivers, ...allShippers].find((u) => normPhone(u.phone) === p) || null;
+    }
+
+    function getCurrentUserRecord() {
+      return findUserByPhone(getSavedPhone());
+    }
+
+    function isPhoneBlocked(phone) {
+      const rec = findUserByPhone(phone);
+      return rec && rec.status === 'blocked';
+    }
+
+    function isCurrentUserBlocked() {
+      const rec = getCurrentUserRecord();
+      return rec && rec.status === 'blocked';
+    }
+
+    // Real-time check as user types a phone number in any form
+    window.onPhoneTyped = function (val) {
+      const p = normPhone(val);
+      if (p.length >= 9) {
+        savePhone(p);
+        updateUserStatusAndInbox();
+      }
+    };
+
     function sortAlphabetically(list) {
       return [...list].sort((a, b) =>
         String(a.name || '').trim().localeCompare(String(b.name || '').trim(), undefined, { sensitivity: 'base' })
@@ -397,32 +449,28 @@
 
     function dedupeDrivers(rawList) {
       const chronological = [...rawList].sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
-      const seen = new Set();
-      const unique = [];
+      const seen = new Set(), unique = [];
       for (const d of chronological) {
         const key = `${normText(d.name)}|${normPhone(d.phone)}|${normPlate(d.plate)}`;
         if (seen.has(key)) {
           if (db && d.id) deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'drivers', d.id)).catch(() => {});
           continue;
         }
-        seen.add(key);
-        unique.push(d);
+        seen.add(key); unique.push(d);
       }
       return sortAlphabetically(unique);
     }
 
     function dedupeShippers(rawList) {
       const chronological = [...rawList].sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
-      const seen = new Set();
-      const unique = [];
+      const seen = new Set(), unique = [];
       for (const s of chronological) {
         const key = `${normText(s.name)}|${normPhone(s.phone)}`;
         if (seen.has(key)) {
           if (db && s.id) deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'shippers', s.id)).catch(() => {});
           continue;
         }
-        seen.add(key);
-        unique.push(s);
+        seen.add(key); unique.push(s);
       }
       return sortAlphabetically(unique);
     }
@@ -441,15 +489,14 @@
 
     function showToast(msg) {
       const el = document.getElementById('app-toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
+      el.textContent = msg; el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
     window.copyText = async function (txt) {
-      try { await navigator.clipboard.writeText(String(txt || '')); showToast('CBE Copied: ' + txt); }
-      catch { prompt('Copy:', txt); }
+      try { await navigator.clipboard.writeText(String(txt || '')); showToast('ኮፒ ተገይሩ: ' + txt); }
+      catch { prompt('ኮፒ:', txt); }
     };
 
     window.hideEl = (id) => document.getElementById(id)?.classList.add('hidden');
@@ -465,7 +512,7 @@
       const diffDays = Math.round((startToday - startDay) / 86400000);
       if (diffDays <= 0) return 'ሎሚ • ' + time;
       if (diffDays === 1) return 'ትማሊ • ' + time;
-      return diffDays + 'm ago';
+      return 'ቅድሚ ' + diffDays + ' መዓልቲ';
     }
 
     function setConnectionStatus(state) {
@@ -540,31 +587,28 @@
       showEl('job-form-error');
     }
 
-    function getCurrentUserRecord() {
-      const phone = getSavedPhone();
-      if (!phone) return null;
-      return [...allDrivers, ...allShippers].find((u) => normPhone(u.phone) === phone) || null;
-    }
-
-    function isCurrentUserBlocked() {
-      const rec = getCurrentUserRecord();
-      return rec && rec.status === 'blocked';
-    }
-
+    // REAL-TIME WARNING BANNER + FULL BLOCK OVERLAY
     function updateUserStatusAndInbox() {
       const banner = document.getElementById('user-status-banner');
       const bannerText = document.getElementById('user-status-text');
+      const overlay = document.getElementById('blocked-overlay');
+      const overlayReason = document.getElementById('blocked-overlay-reason');
       const rec = getCurrentUserRecord();
 
       if (rec && rec.status === 'blocked') {
-        banner.className = 'rounded-xl border border-red-400 bg-red-50 text-red-950 px-3.5 py-2.5 text-xs font-extrabold flex items-center justify-between gap-2';
-        bannerText.textContent = '🚫 ታግዱ: ' + (rec.blockReason || 'ብኣድሚን');
+        const reason = rec.blockReason || 'ብኣድሚን ተኣጊዱ';
+        overlayReason.textContent = reason;
+        overlay.classList.remove('hidden');
+        banner.className = 'rounded-2xl border-2 border-red-500 bg-red-50 text-red-950 px-4 py-3 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2 shadow-sm';
+        bannerText.textContent = `🚫 መለያኹም ታግዱ ኣሎ: ${reason}`;
         banner.classList.remove('hidden');
       } else if (rec && (rec.status === 'warning' || Number(rec.warningCount || 0) > 0)) {
-        banner.className = 'rounded-xl border border-amber-400 bg-amber-50 text-amber-950 px-3.5 py-2.5 text-xs font-extrabold flex items-center justify-between gap-2';
-        bannerText.textContent = `⚠️ መጠንቀቕታ (${rec.warningCount || 1})`;
+        overlay.classList.add('hidden');
+        banner.className = 'rounded-2xl border-2 border-amber-500 bg-amber-50 text-amber-950 px-4 py-3 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2 shadow-sm';
+        bannerText.textContent = `⚠️ መጠንቀቕታ (${rec.warningCount || 1}) ብኣድሚን: ${rec.blockReason || 'ክፍያ/ስርዓት ኣረጋግፁ'}`;
         banner.classList.remove('hidden');
       } else {
+        overlay.classList.add('hidden');
         banner.classList.add('hidden');
       }
     }
@@ -634,9 +678,15 @@
       const pickup = document.getElementById('pickup').value.trim();
       const dropoff = document.getElementById('dropoff').value.trim();
       const name = document.getElementById('shipper-name').value.trim();
-      const phone = document.getElementById('shipper-phone').value.trim();
+      const phone = normPhone(document.getElementById('shipper-phone').value);
       const agreed = document.getElementById('shipper-fee-agree')?.checked;
       const equalFee = VEHICLE_FEES[selectedJobVehicle] || 100;
+
+      if (isCurrentUserBlocked() || isPhoneBlocked(phone)) {
+        savePhone(phone);
+        updateUserStatusAndInbox();
+        return showJobError('🚫 መለያኹም ታግዱ ኣሎ! ሓድሽ ፅዕነት ክትልእኹ ኣይትኽእሉን።');
+      }
 
       if (!selectedJobVehicle || !selectedJobLoad || !finalCity || !pickup || !dropoff || !name || !phone) {
         return showJobError('ኩሉ ሓበሬታ ምልኡ።');
@@ -674,7 +724,7 @@
     };
 
     window.toggleClaimBox = function (jobId) {
-      if (isCurrentUserBlocked()) return showToast('🚫 ታግዱ');
+      if (isCurrentUserBlocked()) { updateUserStatusAndInbox(); return showToast('🚫 መለያኹም ታግዱ ኣሎ።'); }
       const box = document.getElementById('claim-box-' + jobId);
       if (!box) return;
       box.classList.toggle('hidden');
@@ -684,11 +734,17 @@
     };
 
     window.submitClaim = async function (jobId) {
-      if (isCurrentUserBlocked()) return showToast('🚫 ታግዱ');
       const driverName = document.getElementById('claim-name-' + jobId)?.value.trim() || '';
       const driverPhone = normPhone(document.getElementById('claim-phone-' + jobId)?.value || '');
       const driverNote = document.getElementById('claim-note-' + jobId)?.value.trim() || '';
       const errEl = document.getElementById('claim-error-' + jobId);
+
+      if (isCurrentUserBlocked() || isPhoneBlocked(driverPhone)) {
+        savePhone(driverPhone);
+        updateUserStatusAndInbox();
+        if (errEl) { errEl.textContent = '🚫 መለያኹም ታግዱ ኣሎ።'; errEl.classList.remove('hidden'); }
+        return showToast('🚫 መለያኹም ታግዱ ኣሎ።');
+      }
       if (!driverName || !driverPhone) { errEl.textContent = 'ስምን ስልክን ምልኡ።'; errEl.classList.remove('hidden'); return; }
       errEl.classList.add('hidden');
       savePhone(driverPhone);
@@ -715,6 +771,7 @@
     };
 
     window.submitAgreement = async function (jobId, decision) {
+      if (isCurrentUserBlocked()) { updateUserStatusAndInbox(); return showToast('🚫 መለያኹም ታግዱ ኣሎ።'); }
       const isAgreed = decision === 'agreed';
       const labelText = isAgreed ? 'ተስማሚዕና' : 'ኣይተስማዕናን';
       const job = allJobs.find((j) => j.id === jobId) || {};
@@ -792,7 +849,7 @@
             <div id="claim-box-${esc(job.id)}" class="hidden p-2.5 rounded-xl bg-slate-50 border border-amber-300 space-y-2">
               <div class="grid grid-cols-2 gap-1.5">
                 <input id="claim-name-${esc(job.id)}" type="text" placeholder="ስም *" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
-                <input id="claim-phone-${esc(job.id)}" type="tel" placeholder="ስልኪ *" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-extrabold" />
+                <input id="claim-phone-${esc(job.id)}" type="tel" oninput="onPhoneTyped(this.value)" placeholder="ስልኪ *" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-extrabold" />
               </div>
               <input id="claim-note-${esc(job.id)}" type="text" placeholder="መልእኽቲ" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
               <p id="claim-error-${esc(job.id)}" class="hidden text-[11px] font-extrabold text-red-700"></p>
@@ -821,6 +878,12 @@
       const plate = document.getElementById('driver-plate').value.trim();
       const agreed = document.getElementById('driver-fee-agree')?.checked;
 
+      if (isCurrentUserBlocked() || isPhoneBlocked(phone)) {
+        savePhone(phone);
+        updateUserStatusAndInbox();
+        document.getElementById('driver-form-error-text').textContent = '🚫 እዚ ስልኪ ቁፅሪ ታግዱ ኣሎ!';
+        return showEl('driver-form-error');
+      }
       if (!name || !phone || !vehicle || !city || !plate) {
         document.getElementById('driver-form-error-text').textContent = 'ኩሉ ሓበሬታ ምልኡ።';
         return showEl('driver-form-error');
@@ -860,12 +923,12 @@
       if (!filtered.length) { emptyEl.classList.remove('hidden'); listEl.innerHTML = ''; return; }
       emptyEl.classList.add('hidden');
       listEl.innerHTML = filtered.map((d, idx) => `
-        <div class="rounded-xl border border-slate-200 bg-slate-50 p-2.5 flex items-center justify-between gap-2 text-xs">
+        <div class="rounded-xl border ${d.status === 'blocked' ? 'border-red-300 bg-red-50/40' : d.status === 'warning' ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-slate-50'} p-2.5 flex items-center justify-between gap-2 text-xs">
           <div class="min-w-0">
             <div class="font-extrabold truncate">${idx + 1}. ${esc(d.name)} • ${esc(d.vehicle)}</div>
             <div class="text-[11px] font-bold text-slate-500 truncate">${esc(d.city)} • ${esc(d.plate)}</div>
           </div>
-          <span class="px-2 py-0.5 rounded bg-slate-200 text-[10px] font-extrabold shrink-0">${d.status === 'blocked' ? '🚫' : d.status === 'warning' ? '⚠️' : '🔒'}</span>
+          <span class="px-2 py-0.5 rounded ${d.status === 'blocked' ? 'bg-red-100 text-red-800' : d.status === 'warning' ? 'bg-amber-100 text-amber-900' : 'bg-slate-200'} text-[10px] font-extrabold shrink-0">${d.status === 'blocked' ? '🚫 ታጊዱ' : d.status === 'warning' ? '⚠️ መጠንቀቕታ' : '🔒'}</span>
         </div>
       `).join('');
     };
@@ -880,6 +943,12 @@
       const address = document.getElementById('reg-shipper-address').value.trim();
       const agreed = document.getElementById('shipper-reg-fee-agree')?.checked;
 
+      if (isCurrentUserBlocked() || isPhoneBlocked(phone)) {
+        savePhone(phone);
+        updateUserStatusAndInbox();
+        document.getElementById('shipper-form-error-text').textContent = '🚫 እዚ ስልኪ ቁፅሪ ታግዱ ኣሎ!';
+        return showEl('shipper-form-error');
+      }
       if (!name || !phone || !city || !address) {
         document.getElementById('shipper-form-error-text').textContent = 'ኩሉ ሓበሬታ ምልኡ።';
         return showEl('shipper-form-error');
@@ -911,12 +980,12 @@
       if (!filtered.length) { emptyEl.classList.remove('hidden'); listEl.innerHTML = ''; return; }
       emptyEl.classList.add('hidden');
       listEl.innerHTML = filtered.map((s, idx) => `
-        <div class="rounded-xl border border-slate-200 bg-slate-50 p-2.5 flex items-center justify-between gap-2 text-xs">
+        <div class="rounded-xl border ${s.status === 'blocked' ? 'border-red-300 bg-red-50/40' : s.status === 'warning' ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-slate-50'} p-2.5 flex items-center justify-between gap-2 text-xs">
           <div class="min-w-0">
             <div class="font-extrabold truncate">${idx + 1}. ${esc(s.name)}</div>
             <div class="text-[11px] font-bold text-slate-500 truncate">${esc(s.city)} • ${esc(s.address || '')}</div>
           </div>
-          <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-900 text-[10px] font-extrabold shrink-0">50/50</span>
+          <span class="px-2 py-0.5 rounded ${s.status === 'blocked' ? 'bg-red-100 text-red-800' : s.status === 'warning' ? 'bg-amber-100 text-amber-900' : 'bg-teal-100 text-teal-900'} text-[10px] font-extrabold shrink-0">${s.status === 'blocked' ? '🚫 ታጊዱ' : s.status === 'warning' ? '⚠️ መጠንቀቕታ' : '50/50'}</span>
         </div>
       `).join('');
     };
