@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: 'Noto Sans Ethiopic', system-ui, -apple-system, sans-serif;
@@ -43,7 +43,7 @@
   <!-- Toast -->
   <div id="app-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-extrabold shadow-xl border border-emerald-400/50"></div>
 
-  <!-- ==================== FULL BLOCK OVERLAY (DRIVER / USER LOCK) ==================== -->
+  <!-- ==================== FULL BLOCK OVERLAY (ONLY WHEN THE BLOCKED USER USES THE APP) ==================== -->
   <div id="blocked-overlay" class="hidden fixed inset-0 z-[55] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white rounded-3xl border-4 border-red-500 shadow-2xl overflow-hidden text-center">
       <div class="bg-red-600 text-white px-6 py-5">
@@ -123,7 +123,7 @@
 
       <form id="post-job-form" novalidate class="p-4 space-y-4">
         <div>
-          <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1.5">1. ዓይነት መኪና ምረፁ *</label>
+          <label class="block text-sm sm:text-base font-black uppercase tracking-wide text-black mb-2">1. ዓይነት መኪና ምረፁ *</label>
           <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
             <button type="button" onclick="selectJobVehicle(this)" data-vehicle="ሞተር ሳይክል" data-icon="🏍️" class="job-vehicle-card tap-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center gap-0.5"><span class="text-xl">🏍️</span><span class="font-extrabold text-[11px] uppercase">ሞተር ሳይክል</span></button>
             <button type="button" onclick="selectJobVehicle(this)" data-vehicle="ባጃጅ" data-icon="🛺" class="job-vehicle-card tap-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center gap-0.5"><span class="text-xl">🛺</span><span class="font-extrabold text-[11px] uppercase">ባጃጅ</span></button>
@@ -136,7 +136,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1.5">2. ዓይነት ፅዕነት ምረፁ *</label>
+            <label class="block text-sm sm:text-base font-black uppercase tracking-wide text-black mb-2">2. ዓይነት ፅዕነት ምረፁ *</label>
             <div class="flex flex-wrap gap-1.5">
               <button type="button" onclick="selectJobLoad(this)" data-load="ኣቑሑት ገዛ" data-icon="🛋️" class="job-load-card tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold uppercase">🛋️ ገዛ</button>
               <button type="button" onclick="selectJobLoad(this)" data-load="ኣቑሑት ንግዲ" data-icon="📦" class="job-load-card tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold uppercase">📦 ንግዲ</button>
@@ -147,7 +147,7 @@
           </div>
 
           <div>
-            <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1.5">3. ከተማ ምረፁ *</label>
+            <label class="block text-sm sm:text-base font-black uppercase tracking-wide text-black mb-2">3. ከተማ ምረፁ *</label>
             <div class="flex flex-wrap gap-1.5">
               <button type="button" onclick="selectJobCity(this)" data-city="መቐለ" class="job-city-chip tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold uppercase">መቐለ</button>
               <button type="button" onclick="selectJobCity(this)" data-city="ሽረ" class="job-city-chip tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold uppercase">ሽረ</button>
@@ -242,13 +242,8 @@
       <div id="jobs-feed" class="space-y-2.5"></div>
     </section>
 
-    <!-- ==================== TAB 3: DRIVER REGISTRATION (WARNING/BLOCK DIRECTLY HERE) ==================== -->
+    <!-- ==================== TAB 3: DRIVER REGISTRATION (NO HEADER WARNING; ONLY ON THE SPECIFIC DRIVER CARD) ==================== -->
     <section id="section-drivers" class="hidden space-y-4 animate-in">
-      <div id="driver-status-card" class="hidden rounded-2xl border-2 p-3.5 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2 shadow-sm">
-        <div id="driver-status-text"></div>
-        <button type="button" onclick="promptUserPhoneCheck()" class="px-2.5 py-1 rounded-lg bg-white text-slate-900 border border-slate-300 text-xs uppercase">ስልኪ ኣረጋግፅ</button>
-      </div>
-
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="px-4 py-3 bg-amber-50/80 border-b border-amber-100 flex items-center justify-between gap-2">
           <h2 class="text-sm sm:text-base font-extrabold uppercase text-slate-900">🚘 ምዝገባ በዓል መኪና</h2>
@@ -422,10 +417,6 @@
       return findDriverByPhone(p) || allShippers.find((s) => normPhone(s.phone) === p) || null;
     }
 
-    function getCurrentDriverRecord() {
-      return findDriverByPhone(getSavedPhone());
-    }
-
     function getCurrentUserRecord() {
       return findUserByPhone(getSavedPhone());
     }
@@ -444,7 +435,7 @@
       const p = normPhone(val);
       if (p.length >= 9) {
         savePhone(p);
-        updateDriverStatusAndLock();
+        updateBlockedOverlay();
       }
     };
 
@@ -491,7 +482,7 @@
 
     window.promptUserPhoneCheck = function () {
       const p = prompt('ስልኪ ቁፅርኹም ኣእትዉ:', getSavedPhone());
-      if (p !== null) { savePhone(p); updateDriverStatusAndLock(); }
+      if (p !== null) { savePhone(p); updateBlockedOverlay(); }
     };
 
     function showToast(msg) {
@@ -594,33 +585,17 @@
       showEl('job-form-error');
     }
 
-    function updateDriverStatusAndLock() {
-      const card = document.getElementById('driver-status-card');
-      const statusText = document.getElementById('driver-status-text');
+    // ONLY controls the full block overlay for the blocked user; NO header warning banner!
+    function updateBlockedOverlay() {
       const overlay = document.getElementById('blocked-overlay');
       const overlayReason = document.getElementById('blocked-overlay-reason');
-
-      const driverRec = getCurrentDriverRecord();
       const anyRec = getCurrentUserRecord();
 
       if (anyRec && anyRec.status === 'blocked') {
-        const reason = anyRec.blockReason || 'ብኣድሚን ተኣጊዱ';
-        overlayReason.textContent = reason;
+        overlayReason.textContent = anyRec.blockReason || 'ብኣድሚን ተኣጊዱ';
         overlay.classList.remove('hidden');
       } else {
         overlay.classList.add('hidden');
-      }
-
-      if (driverRec && driverRec.status === 'blocked') {
-        card.className = 'rounded-2xl border-2 border-red-500 bg-red-50 text-red-950 p-3.5 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2 shadow-sm';
-        statusText.textContent = `🚫 በዓል መኪና (${driverRec.name}) ታግዱ ኣሎ: ${driverRec.blockReason || 'ብኣድሚን ተኣጊዱ'}`;
-        card.classList.remove('hidden');
-      } else if (driverRec && (driverRec.status === 'warning' || Number(driverRec.warningCount || 0) > 0)) {
-        card.className = 'rounded-2xl border-2 border-amber-500 bg-amber-50 text-amber-950 p-3.5 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2 shadow-sm';
-        statusText.textContent = `⚠️ መጠንቀቕታ (${driverRec.warningCount || 1}) ንበዓል መኪና (${driverRec.name}): ${driverRec.blockReason || 'ክፍያ/ስርዓት ኣረጋግፁ'}`;
-        card.classList.remove('hidden');
-      } else {
-        card.classList.add('hidden');
       }
     }
 
@@ -669,16 +644,16 @@
         allDrivers = dedupeDrivers(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
         updateCityFilterDropdown();
         renderDrivers();
-        updateDriverStatusAndLock();
+        updateBlockedOverlay();
       });
       onSnapshot(shippersColRef, (snap) => {
         allShippers = dedupeShippers(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
         renderShippers();
-        updateDriverStatusAndLock();
+        updateBlockedOverlay();
       });
       onSnapshot(eventsColRef, (snap) => {
         allEvents = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-        updateDriverStatusAndLock();
+        updateBlockedOverlay();
       });
     }
 
@@ -695,7 +670,7 @@
 
       if (isCurrentUserBlocked() || isPhoneBlocked(phone)) {
         savePhone(phone);
-        updateDriverStatusAndLock();
+        updateBlockedOverlay();
         return showJobError('🚫 መለያኹም ታግዱ ኣሎ! ሓድሽ ፅዕነት ክትልእኹ ኣይትኽእሉን።');
       }
       if (!selectedJobVehicle || !selectedJobLoad || !finalCity || !pickup || !dropoff || !name || !phone) {
@@ -734,7 +709,7 @@
     };
 
     window.toggleClaimBox = function (jobId) {
-      if (isCurrentUserBlocked()) { updateDriverStatusAndLock(); return showToast('🚫 መለያኹም ታግዱ ኣሎ።'); }
+      if (isCurrentUserBlocked()) { updateBlockedOverlay(); return showToast('🚫 መለያኹም ታግዱ ኣሎ።'); }
       const box = document.getElementById('claim-box-' + jobId);
       if (!box) return;
       box.classList.toggle('hidden');
@@ -751,7 +726,7 @@
 
       if (isCurrentUserBlocked() || isPhoneBlocked(driverPhone)) {
         savePhone(driverPhone);
-        updateDriverStatusAndLock();
+        updateBlockedOverlay();
         if (errEl) { errEl.textContent = '🚫 መለያኹም ታግዱ ኣሎ።'; errEl.classList.remove('hidden'); }
         return showToast('🚫 መለያኹም ታግዱ ኣሎ።');
       }
@@ -781,7 +756,7 @@
     };
 
     window.submitAgreement = async function (jobId, decision) {
-      if (isCurrentUserBlocked()) { updateDriverStatusAndLock(); return showToast('🚫 መለያኹም ታግዱ ኣሎ።'); }
+      if (isCurrentUserBlocked()) { updateBlockedOverlay(); return showToast('🚫 መለያኹም ታግዱ ኣሎ።'); }
       const isAgreed = decision === 'agreed';
       const labelText = isAgreed ? 'ተስማሚዕና' : 'ኣይተስማዕናን';
       const job = allJobs.find((j) => j.id === jobId) || {};
@@ -890,7 +865,7 @@
 
       if (isCurrentUserBlocked() || isPhoneBlocked(phone)) {
         savePhone(phone);
-        updateDriverStatusAndLock();
+        updateBlockedOverlay();
         document.getElementById('driver-form-error-text').textContent = '🚫 እዚ ስልኪ ቁፅሪ ታግዱ ኣሎ!';
         return showEl('driver-form-error');
       }
@@ -933,13 +908,17 @@
       if (!filtered.length) { emptyEl.classList.remove('hidden'); listEl.innerHTML = ''; return; }
       emptyEl.classList.add('hidden');
       listEl.innerHTML = filtered.map((d, idx) => `
-        <div class="rounded-xl border ${d.status === 'blocked' ? 'border-red-300 bg-red-50/40' : d.status === 'warning' ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-slate-50'} p-2.5 flex items-center justify-between gap-2 text-xs">
+        <div class="rounded-xl border ${d.status === 'blocked' ? 'border-red-400 bg-red-50/60' : d.status === 'warning' || Number(d.warningCount || 0) > 0 ? 'border-amber-400 bg-amber-50/60' : 'border-slate-200 bg-slate-50'} p-2.5 flex items-center justify-between gap-2 text-xs">
           <div class="min-w-0">
             <div class="font-extrabold truncate">${idx + 1}. ${esc(d.name)} • ${esc(d.vehicle)}</div>
             <div class="text-[11px] font-bold text-slate-500 truncate">${esc(d.city)} • ${esc(d.plate)}</div>
-            ${d.status === 'warning' || d.status === 'blocked' ? `<div class="text-[10px] font-extrabold ${d.status === 'blocked' ? 'text-red-700' : 'text-amber-800'} truncate">${esc(d.blockReason || (d.status === 'blocked' ? 'ታጊዱ' : 'መጠንቀቕታ'))}</div>` : ''}
+            ${d.status === 'blocked'
+              ? `<div class="text-[10px] font-extrabold text-red-700 truncate">🚫 ${esc(d.blockReason || 'ታጊዱ ኣሎ')}</div>`
+              : (d.status === 'warning' || Number(d.warningCount || 0) > 0)
+                ? `<div class="text-[10px] font-extrabold text-amber-900 truncate">⚠️ (${d.warningCount || 1}) ${esc(d.blockReason || 'ክፍያ/ስርዓት ኣረጋግፁ')}</div>`
+                : ''}
           </div>
-          <span class="px-2 py-0.5 rounded uppercase ${d.status === 'blocked' ? 'bg-red-100 text-red-800' : d.status === 'warning' ? 'bg-amber-100 text-amber-900' : 'bg-slate-200'} text-[10px] font-extrabold shrink-0">${d.status === 'blocked' ? '🚫 ታጊዱ' : d.status === 'warning' ? '⚠️ መጠንቀቕታ' : '🔒'}</span>
+          <span class="px-2 py-0.5 rounded uppercase ${d.status === 'blocked' ? 'bg-red-100 text-red-800' : (d.status === 'warning' || Number(d.warningCount || 0) > 0) ? 'bg-amber-200 text-amber-950' : 'bg-slate-200'} text-[10px] font-extrabold shrink-0">${d.status === 'blocked' ? '🚫 ታጊዱ' : (d.status === 'warning' || Number(d.warningCount || 0) > 0) ? `⚠️ ${d.warningCount || 1}` : '🔒'}</span>
         </div>
       `).join('');
     };
@@ -956,7 +935,7 @@
 
       if (isCurrentUserBlocked() || isPhoneBlocked(phone)) {
         savePhone(phone);
-        updateDriverStatusAndLock();
+        updateBlockedOverlay();
         document.getElementById('shipper-form-error-text').textContent = '🚫 እዚ ስልኪ ቁፅሪ ታግዱ ኣሎ!';
         return showEl('shipper-form-error');
       }
