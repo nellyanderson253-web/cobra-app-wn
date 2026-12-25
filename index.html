@@ -43,7 +43,7 @@
   <!-- Toast -->
   <div id="app-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-extrabold shadow-xl border border-emerald-400/50"></div>
 
-  <!-- ==================== FULL BLOCK OVERLAY (REAL-TIME LOCK) ==================== -->
+  <!-- ==================== FULL BLOCK OVERLAY (DRIVER / USER LOCK) ==================== -->
   <div id="blocked-overlay" class="hidden fixed inset-0 z-[55] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white rounded-3xl border-4 border-red-500 shadow-2xl overflow-hidden text-center">
       <div class="bg-red-600 text-white px-6 py-5">
@@ -111,12 +111,6 @@
   <!-- ==================== MAIN CONTENT ==================== -->
   <main class="flex-1 w-full max-w-4xl mx-auto px-3 sm:px-4 py-4 space-y-4">
 
-    <!-- Real-Time User Status Banner (Warning / Blocked) -->
-    <div id="user-status-banner" class="hidden rounded-2xl border-2 px-4 py-3 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2 shadow-sm">
-      <div id="user-status-text"></div>
-      <button type="button" onclick="promptUserPhoneCheck()" class="px-2.5 py-1 rounded-lg bg-white text-slate-900 border border-slate-300 text-xs">ስልኪ ቀይር</button>
-    </div>
-
     <!-- ==================== TAB 1: POST A LOAD ==================== -->
     <section id="section-post" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden animate-in">
       <div class="px-4 py-3 bg-gradient-to-r from-emerald-50 to-teal-50 border-b border-slate-100 flex items-center justify-between gap-2">
@@ -175,7 +169,6 @@
           <input id="shipper-phone" type="tel" oninput="onPhoneTyped(this.value)" placeholder="📞 09... *" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-extrabold" />
         </div>
 
-        <!-- Compact Fee & Copy Strip -->
         <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
           <label class="flex items-center gap-2 font-bold text-slate-800 cursor-pointer">
             <input id="shipper-fee-agree" type="checkbox" class="w-4 h-4 accent-[#065f46]" />
@@ -249,8 +242,14 @@
       <div id="jobs-feed" class="space-y-2.5"></div>
     </section>
 
-    <!-- ==================== TAB 3: DRIVER REGISTRATION ==================== -->
+    <!-- ==================== TAB 3: DRIVER REGISTRATION (WARNING/BLOCK DIRECTLY HERE) ==================== -->
     <section id="section-drivers" class="hidden space-y-4 animate-in">
+      <!-- Direct Driver Warning / Block Box (Right in front of the driver) -->
+      <div id="driver-status-card" class="hidden rounded-2xl border-2 p-3.5 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2 shadow-sm">
+        <div id="driver-status-text"></div>
+        <button type="button" onclick="promptUserPhoneCheck()" class="px-2.5 py-1 rounded-lg bg-white text-slate-900 border border-slate-300 text-xs">ስልኪ ኣረጋግፅ</button>
+      </div>
+
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="px-4 py-3 bg-amber-50/80 border-b border-amber-100 flex items-center justify-between gap-2">
           <h2 class="text-sm sm:text-base font-extrabold text-slate-900">🚘 ምዝገባ በዓል መኪና</h2>
@@ -412,10 +411,20 @@
     function getSavedPhone() { try { return normPhone(localStorage.getItem('cobra_user_phone') || ''); } catch { return ''; } }
     function savePhone(p) { try { if (p) localStorage.setItem('cobra_user_phone', normPhone(p)); } catch {} }
 
+    function findDriverByPhone(phone) {
+      const p = normPhone(phone);
+      if (!p) return null;
+      return allDrivers.find((d) => normPhone(d.phone) === p) || null;
+    }
+
     function findUserByPhone(phone) {
       const p = normPhone(phone);
       if (!p) return null;
-      return [...allDrivers, ...allShippers].find((u) => normPhone(u.phone) === p) || null;
+      return findDriverByPhone(p) || allShippers.find((s) => normPhone(s.phone) === p) || null;
+    }
+
+    function getCurrentDriverRecord() {
+      return findDriverByPhone(getSavedPhone());
     }
 
     function getCurrentUserRecord() {
@@ -432,12 +441,11 @@
       return rec && rec.status === 'blocked';
     }
 
-    // Real-time check as user types a phone number in any form
     window.onPhoneTyped = function (val) {
       const p = normPhone(val);
       if (p.length >= 9) {
         savePhone(p);
-        updateUserStatusAndInbox();
+        updateDriverStatusAndLock();
       }
     };
 
@@ -484,7 +492,7 @@
 
     window.promptUserPhoneCheck = function () {
       const p = prompt('ስልኪ ቁፅርኹም ኣእትዉ:', getSavedPhone());
-      if (p !== null) { savePhone(p); updateUserStatusAndInbox(); }
+      if (p !== null) { savePhone(p); updateDriverStatusAndLock(); }
     };
 
     function showToast(msg) {
@@ -587,29 +595,34 @@
       showEl('job-form-error');
     }
 
-    // REAL-TIME WARNING BANNER + FULL BLOCK OVERLAY
-    function updateUserStatusAndInbox() {
-      const banner = document.getElementById('user-status-banner');
-      const bannerText = document.getElementById('user-status-text');
+    // WARNING shown directly inside "በዓል መኪና" (Driver) section; BLOCK locks directly
+    function updateDriverStatusAndLock() {
+      const card = document.getElementById('driver-status-card');
+      const statusText = document.getElementById('driver-status-text');
       const overlay = document.getElementById('blocked-overlay');
       const overlayReason = document.getElementById('blocked-overlay-reason');
-      const rec = getCurrentUserRecord();
 
-      if (rec && rec.status === 'blocked') {
-        const reason = rec.blockReason || 'ብኣድሚን ተኣጊዱ';
+      const driverRec = getCurrentDriverRecord();
+      const anyRec = getCurrentUserRecord();
+
+      if (anyRec && anyRec.status === 'blocked') {
+        const reason = anyRec.blockReason || 'ብኣድሚን ተኣጊዱ';
         overlayReason.textContent = reason;
         overlay.classList.remove('hidden');
-        banner.className = 'rounded-2xl border-2 border-red-500 bg-red-50 text-red-950 px-4 py-3 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2 shadow-sm';
-        bannerText.textContent = `🚫 መለያኹም ታግዱ ኣሎ: ${reason}`;
-        banner.classList.remove('hidden');
-      } else if (rec && (rec.status === 'warning' || Number(rec.warningCount || 0) > 0)) {
-        overlay.classList.add('hidden');
-        banner.className = 'rounded-2xl border-2 border-amber-500 bg-amber-50 text-amber-950 px-4 py-3 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2 shadow-sm';
-        bannerText.textContent = `⚠️ መጠንቀቕታ (${rec.warningCount || 1}) ብኣድሚን: ${rec.blockReason || 'ክፍያ/ስርዓት ኣረጋግፁ'}`;
-        banner.classList.remove('hidden');
       } else {
         overlay.classList.add('hidden');
-        banner.classList.add('hidden');
+      }
+
+      if (driverRec && driverRec.status === 'blocked') {
+        card.className = 'rounded-2xl border-2 border-red-500 bg-red-50 text-red-950 p-3.5 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2 shadow-sm';
+        statusText.textContent = `🚫 በዓል መኪና (${driverRec.name}) ታግዱ ኣሎ: ${driverRec.blockReason || 'ብኣድሚን ተኣጊዱ'}`;
+        card.classList.remove('hidden');
+      } else if (driverRec && (driverRec.status === 'warning' || Number(driverRec.warningCount || 0) > 0)) {
+        card.className = 'rounded-2xl border-2 border-amber-500 bg-amber-50 text-amber-950 p-3.5 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2 shadow-sm';
+        statusText.textContent = `⚠️ መጠንቀቕታ (${driverRec.warningCount || 1}) ንበዓል መኪና (${driverRec.name}): ${driverRec.blockReason || 'ክፍያ/ስርዓት ኣረጋግፁ'}`;
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
       }
     }
 
@@ -658,16 +671,16 @@
         allDrivers = dedupeDrivers(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
         updateCityFilterDropdown();
         renderDrivers();
-        updateUserStatusAndInbox();
+        updateDriverStatusAndLock();
       });
       onSnapshot(shippersColRef, (snap) => {
         allShippers = dedupeShippers(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
         renderShippers();
-        updateUserStatusAndInbox();
+        updateDriverStatusAndLock();
       });
       onSnapshot(eventsColRef, (snap) => {
         allEvents = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-        updateUserStatusAndInbox();
+        updateDriverStatusAndLock();
       });
     }
 
@@ -684,10 +697,9 @@
 
       if (isCurrentUserBlocked() || isPhoneBlocked(phone)) {
         savePhone(phone);
-        updateUserStatusAndInbox();
+        updateDriverStatusAndLock();
         return showJobError('🚫 መለያኹም ታግዱ ኣሎ! ሓድሽ ፅዕነት ክትልእኹ ኣይትኽእሉን።');
       }
-
       if (!selectedJobVehicle || !selectedJobLoad || !finalCity || !pickup || !dropoff || !name || !phone) {
         return showJobError('ኩሉ ሓበሬታ ምልኡ።');
       }
@@ -724,7 +736,7 @@
     };
 
     window.toggleClaimBox = function (jobId) {
-      if (isCurrentUserBlocked()) { updateUserStatusAndInbox(); return showToast('🚫 መለያኹም ታግዱ ኣሎ።'); }
+      if (isCurrentUserBlocked()) { updateDriverStatusAndLock(); return showToast('🚫 መለያኹም ታግዱ ኣሎ።'); }
       const box = document.getElementById('claim-box-' + jobId);
       if (!box) return;
       box.classList.toggle('hidden');
@@ -741,7 +753,7 @@
 
       if (isCurrentUserBlocked() || isPhoneBlocked(driverPhone)) {
         savePhone(driverPhone);
-        updateUserStatusAndInbox();
+        updateDriverStatusAndLock();
         if (errEl) { errEl.textContent = '🚫 መለያኹም ታግዱ ኣሎ።'; errEl.classList.remove('hidden'); }
         return showToast('🚫 መለያኹም ታግዱ ኣሎ።');
       }
@@ -771,7 +783,7 @@
     };
 
     window.submitAgreement = async function (jobId, decision) {
-      if (isCurrentUserBlocked()) { updateUserStatusAndInbox(); return showToast('🚫 መለያኹም ታግዱ ኣሎ።'); }
+      if (isCurrentUserBlocked()) { updateDriverStatusAndLock(); return showToast('🚫 መለያኹም ታግዱ ኣሎ።'); }
       const isAgreed = decision === 'agreed';
       const labelText = isAgreed ? 'ተስማሚዕና' : 'ኣይተስማዕናን';
       const job = allJobs.find((j) => j.id === jobId) || {};
@@ -880,7 +892,7 @@
 
       if (isCurrentUserBlocked() || isPhoneBlocked(phone)) {
         savePhone(phone);
-        updateUserStatusAndInbox();
+        updateDriverStatusAndLock();
         document.getElementById('driver-form-error-text').textContent = '🚫 እዚ ስልኪ ቁፅሪ ታግዱ ኣሎ!';
         return showEl('driver-form-error');
       }
@@ -927,6 +939,7 @@
           <div class="min-w-0">
             <div class="font-extrabold truncate">${idx + 1}. ${esc(d.name)} • ${esc(d.vehicle)}</div>
             <div class="text-[11px] font-bold text-slate-500 truncate">${esc(d.city)} • ${esc(d.plate)}</div>
+            ${d.status === 'warning' || d.status === 'blocked' ? `<div class="text-[10px] font-extrabold ${d.status === 'blocked' ? 'text-red-700' : 'text-amber-800'} truncate">${esc(d.blockReason || (d.status === 'blocked' ? 'ታጊዱ' : 'መጠንቀቕታ'))}</div>` : ''}
           </div>
           <span class="px-2 py-0.5 rounded ${d.status === 'blocked' ? 'bg-red-100 text-red-800' : d.status === 'warning' ? 'bg-amber-100 text-amber-900' : 'bg-slate-200'} text-[10px] font-extrabold shrink-0">${d.status === 'blocked' ? '🚫 ታጊዱ' : d.status === 'warning' ? '⚠️ መጠንቀቕታ' : '🔒'}</span>
         </div>
@@ -945,7 +958,7 @@
 
       if (isCurrentUserBlocked() || isPhoneBlocked(phone)) {
         savePhone(phone);
-        updateUserStatusAndInbox();
+        updateDriverStatusAndLock();
         document.getElementById('shipper-form-error-text').textContent = '🚫 እዚ ስልኪ ቁፅሪ ታግዱ ኣሎ!';
         return showEl('shipper-form-error');
       }
