@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: 'Noto Sans Ethiopic', system-ui, -apple-system, sans-serif;
@@ -43,12 +43,12 @@
   <!-- Toast -->
   <div id="app-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-extrabold shadow-xl border border-emerald-400/50"></div>
 
-  <!-- ==================== FULL BLOCK OVERLAY (DRIVER / USER LOCK) ==================== -->
+  <!-- ==================== FULL BLOCK OVERLAY (ONLY WHEN THE BLOCKED USER USES THE APP) ==================== -->
   <div id="blocked-overlay" class="hidden fixed inset-0 z-[55] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white rounded-3xl border-4 border-red-500 shadow-2xl overflow-hidden text-center">
       <div class="bg-red-600 text-white px-6 py-5">
         <div class="text-5xl mb-2">🚫</div>
-        <h2 class="text-xl font-extrabold">መለያኹም ታግዱ ኣሎ!</h2>
+        <h2 class="text-xl font-extrabold uppercase">መለያኹም ታግዱ ኣሎ!</h2>
         <p class="text-xs text-red-100 font-bold mt-1">ብኣድሚን ናይ ኮብራ (Cobra) ተኣጊዱ</p>
       </div>
       <div class="p-6 space-y-4">
@@ -62,7 +62,7 @@
           CBE: <span class="select-all">1000399839479</span> (ወልደብርሃን አዛዝ)
           <button type="button" onclick="copyText('1000399839479')" class="underline ml-2">ኮፒ</button>
         </div>
-        <button type="button" onclick="promptUserPhoneCheck()" class="tap-btn w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">
+        <button type="button" onclick="promptUserPhoneCheck()" class="tap-btn w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold uppercase">
           ካልእ ስልኪ ቁፅሪ ኣረጋግፅ
         </button>
       </div>
@@ -75,7 +75,7 @@
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-emerald-700/80 border border-amber-400/70 flex items-center justify-center text-lg shrink-0">🐍</div>
         <div class="truncate">
-          <h1 class="text-base sm:text-lg font-extrabold leading-none">ኮብራ</h1>
+          <h1 class="text-base sm:text-lg font-extrabold leading-none uppercase">ኮብራ</h1>
           <p class="text-[10px] text-emerald-200 font-semibold mt-0.5 truncate">ናይ ፅዕነት መራኸቢ</p>
         </div>
       </div>
@@ -89,18 +89,18 @@
     <!-- 4 Navigation Tabs -->
     <nav class="max-w-4xl mx-auto px-3 sm:px-4 pb-2.5">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-emerald-950/75 p-1 rounded-xl">
-        <button id="tab-post" type="button" onclick="switchTab('post')" class="tap-btn py-2 px-2 rounded-lg font-extrabold text-xs flex items-center justify-center gap-1 bg-white text-[#065f46] shadow-sm">
+        <button id="tab-post" type="button" onclick="switchTab('post')" class="tap-btn py-2 px-2 rounded-lg font-extrabold text-xs uppercase flex items-center justify-center gap-1 bg-white text-[#065f46] shadow-sm">
           <span>📦</span><span>ሓድሽ ፅዕነት</span>
         </button>
-        <button id="tab-feed" type="button" onclick="switchTab('feed')" class="tap-btn py-2 px-2 rounded-lg font-extrabold text-xs flex items-center justify-center gap-1 text-emerald-100 hover:bg-emerald-800/60">
+        <button id="tab-feed" type="button" onclick="switchTab('feed')" class="tap-btn py-2 px-2 rounded-lg font-extrabold text-xs uppercase flex items-center justify-center gap-1 text-emerald-100 hover:bg-emerald-800/60">
           <span>🚛</span><span>ዝተለጠፉ</span>
           <span id="tab-job-count" class="px-1.5 py-0.2 rounded-full bg-[#d97706] text-white text-[10px]">0</span>
         </button>
-        <button id="tab-drivers" type="button" onclick="switchTab('drivers')" class="tap-btn py-2 px-2 rounded-lg font-extrabold text-xs flex items-center justify-center gap-1 text-emerald-100 hover:bg-emerald-800/60">
+        <button id="tab-drivers" type="button" onclick="switchTab('drivers')" class="tap-btn py-2 px-2 rounded-lg font-extrabold text-xs uppercase flex items-center justify-center gap-1 text-emerald-100 hover:bg-emerald-800/60">
           <span>🚘</span><span>በዓል መኪና</span>
           <span id="tab-driver-count" class="px-1.5 py-0.2 rounded-full bg-emerald-200 text-slate-950 text-[10px]">0</span>
         </button>
-        <button id="tab-shippers" type="button" onclick="switchTab('shippers')" class="tap-btn py-2 px-2 rounded-lg font-extrabold text-xs flex items-center justify-center gap-1 text-emerald-100 hover:bg-emerald-800/60">
+        <button id="tab-shippers" type="button" onclick="switchTab('shippers')" class="tap-btn py-2 px-2 rounded-lg font-extrabold text-xs uppercase flex items-center justify-center gap-1 text-emerald-100 hover:bg-emerald-800/60">
           <span>👤</span><span>በዓል ፅዕነት</span>
           <span id="tab-shipper-count" class="px-1.5 py-0.2 rounded-full bg-teal-200 text-slate-950 text-[10px]">0</span>
         </button>
@@ -116,45 +116,45 @@
       <div class="px-4 py-3 bg-gradient-to-r from-emerald-50 to-teal-50 border-b border-slate-100 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span class="text-lg">📦</span>
-          <h2 class="text-sm sm:text-base font-extrabold text-[#065f46]">ሓድሽ ፅዕነት ልኣኽ</h2>
+          <h2 class="text-sm sm:text-base font-extrabold uppercase text-[#065f46]">ሓድሽ ፅዕነት ልኣኽ</h2>
         </div>
-        <span id="shipper-fee-badge" class="px-2.5 py-0.5 rounded-full bg-[#0f766e] text-white text-[11px] font-extrabold">50/50</span>
+        <span id="shipper-fee-badge" class="px-2.5 py-0.5 rounded-full bg-[#0f766e] text-white text-[11px] font-extrabold uppercase">50/50</span>
       </div>
 
       <form id="post-job-form" novalidate class="p-4 space-y-4">
         <div>
-          <label class="block text-xs font-extrabold text-slate-700 mb-1.5">1. መኪና *</label>
+          <label class="block text-sm sm:text-base font-black uppercase tracking-wide text-black mb-2">1. ዓይነት መኪና ምረፁ *</label>
           <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-            <button type="button" onclick="selectJobVehicle(this)" data-vehicle="ሞተር ሳይክል" data-icon="🏍️" class="job-vehicle-card tap-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center gap-0.5"><span class="text-xl">🏍️</span><span class="font-extrabold text-[11px]">ሞተር ሳይክል</span></button>
-            <button type="button" onclick="selectJobVehicle(this)" data-vehicle="ባጃጅ" data-icon="🛺" class="job-vehicle-card tap-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center gap-0.5"><span class="text-xl">🛺</span><span class="font-extrabold text-[11px]">ባጃጅ</span></button>
-            <button type="button" onclick="selectJobVehicle(this)" data-vehicle="ሃይስ" data-icon="🚐" class="job-vehicle-card tap-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center gap-0.5"><span class="text-xl">🚐</span><span class="font-extrabold text-[11px]">ሃይስ</span></button>
-            <button type="button" onclick="selectJobVehicle(this)" data-vehicle="ኣይሱዙ" data-icon="🚚" class="job-vehicle-card tap-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center gap-0.5"><span class="text-xl">🚚</span><span class="font-extrabold text-[11px]">ኣይሱዙ</span></button>
-            <button type="button" onclick="selectJobVehicle(this)" data-vehicle="ሲኖ ትራክ" data-icon="🚛" class="job-vehicle-card tap-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center gap-0.5"><span class="text-xl">🚛</span><span class="font-extrabold text-[11px]">ሲኖ ትራክ</span></button>
-            <button type="button" onclick="selectJobVehicle(this)" data-vehicle="ተሳቢ" data-icon="🚜" class="job-vehicle-card tap-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center gap-0.5"><span class="text-xl">🚜</span><span class="font-extrabold text-[11px]">ተሳቢ</span></button>
+            <button type="button" onclick="selectJobVehicle(this)" data-vehicle="ሞተር ሳይክል" data-icon="🏍️" class="job-vehicle-card tap-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center gap-0.5"><span class="text-xl">🏍️</span><span class="font-extrabold text-[11px] uppercase">ሞተር ሳይክል</span></button>
+            <button type="button" onclick="selectJobVehicle(this)" data-vehicle="ባጃጅ" data-icon="🛺" class="job-vehicle-card tap-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center gap-0.5"><span class="text-xl">🛺</span><span class="font-extrabold text-[11px] uppercase">ባጃጅ</span></button>
+            <button type="button" onclick="selectJobVehicle(this)" data-vehicle="ሃይስ" data-icon="🚐" class="job-vehicle-card tap-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center gap-0.5"><span class="text-xl">🚐</span><span class="font-extrabold text-[11px] uppercase">ሃይስ</span></button>
+            <button type="button" onclick="selectJobVehicle(this)" data-vehicle="ኣይሱዙ" data-icon="🚚" class="job-vehicle-card tap-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center gap-0.5"><span class="text-xl">🚚</span><span class="font-extrabold text-[11px] uppercase">ኣይሱዙ</span></button>
+            <button type="button" onclick="selectJobVehicle(this)" data-vehicle="ሲኖ ትራክ" data-icon="🚛" class="job-vehicle-card tap-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center gap-0.5"><span class="text-xl">🚛</span><span class="font-extrabold text-[11px] uppercase">ሲኖ ትራክ</span></button>
+            <button type="button" onclick="selectJobVehicle(this)" data-vehicle="ተሳቢ" data-icon="🚜" class="job-vehicle-card tap-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center gap-0.5"><span class="text-xl">🚜</span><span class="font-extrabold text-[11px] uppercase">ተሳቢ</span></button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-extrabold text-slate-700 mb-1.5">2. ፅዕነት *</label>
+            <label class="block text-sm sm:text-base font-black uppercase tracking-wide text-black mb-2">2. ዓይነት ፅዕነት ምረፁ *</label>
             <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="selectJobLoad(this)" data-load="ኣቑሑት ገዛ" data-icon="🛋️" class="job-load-card tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold">🛋️ ገዛ</button>
-              <button type="button" onclick="selectJobLoad(this)" data-load="ኣቑሑት ንግዲ" data-icon="📦" class="job-load-card tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold">📦 ንግዲ</button>
-              <button type="button" onclick="selectJobLoad(this)" data-load="ኣቑሑት ህንፃ" data-icon="🧱" class="job-load-card tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold">🧱 ህንፃ</button>
-              <button type="button" onclick="selectJobLoad(this)" data-load="እኽሊ / ምርቲ" data-icon="🌾" class="job-load-card tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold">🌾 እኽሊ</button>
-              <button type="button" onclick="selectJobLoad(this)" data-load="ካልእ" data-icon="➕" class="job-load-card tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold">➕ ካልእ</button>
+              <button type="button" onclick="selectJobLoad(this)" data-load="ኣቑሑት ገዛ" data-icon="🛋️" class="job-load-card tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold uppercase">🛋️ ገዛ</button>
+              <button type="button" onclick="selectJobLoad(this)" data-load="ኣቑሑት ንግዲ" data-icon="📦" class="job-load-card tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold uppercase">📦 ንግዲ</button>
+              <button type="button" onclick="selectJobLoad(this)" data-load="ኣቑሑት ህንፃ" data-icon="🧱" class="job-load-card tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold uppercase">🧱 ህንፃ</button>
+              <button type="button" onclick="selectJobLoad(this)" data-load="እኽሊ / ምርቲ" data-icon="🌾" class="job-load-card tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold uppercase">🌾 እኽሊ</button>
+              <button type="button" onclick="selectJobLoad(this)" data-load="ካልእ" data-icon="➕" class="job-load-card tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold uppercase">➕ ካልእ</button>
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-extrabold text-slate-700 mb-1.5">3. ከተማ *</label>
+            <label class="block text-sm sm:text-base font-black uppercase tracking-wide text-black mb-2">3. ከተማ ምረፁ *</label>
             <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="selectJobCity(this)" data-city="መቐለ" class="job-city-chip tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold">መቐለ</button>
-              <button type="button" onclick="selectJobCity(this)" data-city="ሽረ" class="job-city-chip tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold">ሽረ</button>
-              <button type="button" onclick="selectJobCity(this)" data-city="ዓዲግራት" class="job-city-chip tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold">ዓዲግራት</button>
-              <button type="button" onclick="selectJobCity(this)" data-city="መኾኒ" class="job-city-chip tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold">መኾኒ</button>
-              <button type="button" onclick="selectJobCity(this)" data-city="ኣላማጣ" class="job-city-chip tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold">ኣላማጣ</button>
-              <button type="button" onclick="selectJobCity(this)" data-city="ካልእ ከተማ" class="job-city-chip tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold">+ ካልእ</button>
+              <button type="button" onclick="selectJobCity(this)" data-city="መቐለ" class="job-city-chip tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold uppercase">መቐለ</button>
+              <button type="button" onclick="selectJobCity(this)" data-city="ሽረ" class="job-city-chip tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold uppercase">ሽረ</button>
+              <button type="button" onclick="selectJobCity(this)" data-city="ዓዲግራት" class="job-city-chip tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold uppercase">ዓዲግራት</button>
+              <button type="button" onclick="selectJobCity(this)" data-city="መኾኒ" class="job-city-chip tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold uppercase">መኾኒ</button>
+              <button type="button" onclick="selectJobCity(this)" data-city="ኣላማጣ" class="job-city-chip tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold uppercase">ኣላማጣ</button>
+              <button type="button" onclick="selectJobCity(this)" data-city="ካልእ ከተማ" class="job-city-chip tap-btn px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-extrabold uppercase">+ ካልእ</button>
             </div>
             <div id="job-custom-city-wrap" class="hidden mt-1.5">
               <input id="job-custom-city" type="text" placeholder="ሓዳሽ ከተማ..." class="w-full px-3 py-2 rounded-lg border border-teal-600 bg-emerald-50/40 text-xs font-bold" />
@@ -176,7 +176,7 @@
           </label>
           <span class="cbe-pill">
             CBE 1000399839479
-            <button type="button" onclick="copyText('1000399839479')" class="underline ml-1">ኮፒ</button>
+            <button type="button" onclick="copyText('1000399839479')" class="underline ml-1 uppercase">ኮፒ</button>
           </span>
         </div>
 
@@ -184,7 +184,7 @@
           <span id="job-form-error-text"></span>
         </div>
 
-        <button id="submit-job-btn" type="button" onclick="handlePostJob(event)" class="tap-btn w-full py-3 rounded-xl bg-[#065f46] hover:bg-[#047857] text-white font-extrabold text-sm shadow-sm">
+        <button id="submit-job-btn" type="button" onclick="handlePostJob(event)" class="tap-btn w-full py-3 rounded-xl bg-[#065f46] hover:bg-[#047857] text-white font-extrabold text-sm uppercase shadow-sm">
           📤 <span id="submit-job-text">ፅዕነት ልኣኽ</span>
         </button>
       </form>
@@ -194,19 +194,19 @@
     <section id="section-feed" class="hidden space-y-3 animate-in">
       <div id="feed-success-banner" class="hidden rounded-xl p-3 border border-emerald-500 bg-emerald-50 text-emerald-950 text-xs font-extrabold flex items-center justify-between gap-2">
         <span id="feed-success-text">✅ ተላኢኹ እዩ!</span>
-        <button type="button" onclick="hideEl('feed-success-banner')" class="px-2 py-0.5 rounded bg-emerald-200">ዕፆ</button>
+        <button type="button" onclick="hideEl('feed-success-banner')" class="px-2 py-0.5 rounded bg-emerald-200 uppercase">ዕፆ</button>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 p-3 space-y-2.5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap gap-1 bg-slate-100 p-1 rounded-lg">
-            <button id="board-all" type="button" onclick="setBoardFilter('all')" class="px-2.5 py-1 rounded-md text-xs font-extrabold bg-white text-[#065f46] shadow-sm">ኩሉ</button>
-            <button id="board-open" type="button" onclick="setBoardFilter('open')" class="px-2.5 py-1 rounded-md text-xs font-extrabold text-slate-700">🟢 ክፉት</button>
-            <button id="board-taken" type="button" onclick="setBoardFilter('taken')" class="px-2.5 py-1 rounded-md text-xs font-extrabold text-slate-700">✅ ተወሲዱ</button>
+            <button id="board-all" type="button" onclick="setBoardFilter('all')" class="px-2.5 py-1 rounded-md text-xs font-extrabold uppercase bg-white text-[#065f46] shadow-sm">ኩሉ</button>
+            <button id="board-open" type="button" onclick="setBoardFilter('open')" class="px-2.5 py-1 rounded-md text-xs font-extrabold uppercase text-slate-700">🟢 ክፉት</button>
+            <button id="board-taken" type="button" onclick="setBoardFilter('taken')" class="px-2.5 py-1 rounded-md text-xs font-extrabold uppercase text-slate-700">✅ ተወሲዱ</button>
           </div>
           <span class="cbe-pill">
             CBE 1000399839479
-            <button type="button" onclick="copyText('1000399839479')" class="underline">ኮፒ</button>
+            <button type="button" onclick="copyText('1000399839479')" class="underline uppercase">ኮፒ</button>
           </span>
         </div>
 
@@ -242,18 +242,12 @@
       <div id="jobs-feed" class="space-y-2.5"></div>
     </section>
 
-    <!-- ==================== TAB 3: DRIVER REGISTRATION (WARNING/BLOCK DIRECTLY HERE) ==================== -->
+    <!-- ==================== TAB 3: DRIVER REGISTRATION (NO HEADER WARNING; ONLY ON THE SPECIFIC DRIVER CARD) ==================== -->
     <section id="section-drivers" class="hidden space-y-4 animate-in">
-      <!-- Direct Driver Warning / Block Box (Right in front of the driver) -->
-      <div id="driver-status-card" class="hidden rounded-2xl border-2 p-3.5 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2 shadow-sm">
-        <div id="driver-status-text"></div>
-        <button type="button" onclick="promptUserPhoneCheck()" class="px-2.5 py-1 rounded-lg bg-white text-slate-900 border border-slate-300 text-xs">ስልኪ ኣረጋግፅ</button>
-      </div>
-
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="px-4 py-3 bg-amber-50/80 border-b border-amber-100 flex items-center justify-between gap-2">
-          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">🚘 ምዝገባ በዓል መኪና</h2>
-          <span id="driver-fee-badge" class="px-2.5 py-0.5 rounded-full bg-[#d97706] text-white text-[11px] font-extrabold">መኪና ምረፅ</span>
+          <h2 class="text-sm sm:text-base font-extrabold uppercase text-slate-900">🚘 ምዝገባ በዓል መኪና</h2>
+          <span id="driver-fee-badge" class="px-2.5 py-0.5 rounded-full bg-[#d97706] text-white text-[11px] font-extrabold uppercase">መኪና ምረፅ</span>
         </div>
         <form id="driver-reg-form" novalidate class="p-4 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -288,18 +282,18 @@
               <input id="driver-fee-agree" type="checkbox" class="w-4 h-4 accent-[#065f46]" />
               <span>50/50 ክፍያ እስማማዕ እየ</span>
             </label>
-            <span class="cbe-pill">CBE 1000399839479 <button type="button" onclick="copyText('1000399839479')" class="underline">ኮፒ</button></span>
+            <span class="cbe-pill">CBE 1000399839479 <button type="button" onclick="copyText('1000399839479')" class="underline uppercase">ኮፒ</button></span>
           </div>
 
           <div id="driver-form-error" class="hidden rounded-xl p-2.5 bg-red-50 border border-red-300 text-red-900 text-xs font-extrabold"><span id="driver-form-error-text"></span></div>
           <div id="driver-form-success" class="hidden rounded-xl p-2.5 bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs font-extrabold">✅ ተመዝጊቡ ኣሎ!</div>
-          <button id="submit-driver-btn" type="button" onclick="handleRegisterDriver(event)" class="tap-btn w-full py-3 rounded-xl bg-[#065f46] text-white font-extrabold text-sm">✅ <span id="submit-driver-text">ተመዝገብ</span></button>
+          <button id="submit-driver-btn" type="button" onclick="handleRegisterDriver(event)" class="tap-btn w-full py-3 rounded-xl bg-[#065f46] text-white font-extrabold text-sm uppercase">✅ <span id="submit-driver-text">ተመዝገብ</span></button>
         </form>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="text-xs sm:text-sm font-extrabold">ዝተመዝገቡ በዓል መኪና</h3>
+          <h3 class="text-xs sm:text-sm font-extrabold uppercase">ዝተመዝገቡ በዓል መኪና</h3>
           <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#065f46] font-extrabold text-xs">ጠቕላላ: <span id="total-drivers-stat">0</span></span>
         </div>
         <input id="search-drivers" type="search" oninput="renderDrivers()" placeholder="🔍 ድለ..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold" />
@@ -314,8 +308,8 @@
     <section id="section-shippers" class="hidden space-y-4 animate-in">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="px-4 py-3 bg-teal-50/80 border-b border-teal-100 flex items-center justify-between gap-2">
-          <h2 class="text-sm sm:text-base font-extrabold text-[#065f46]">👤 ምዝገባ በዓል ፅዕነት</h2>
-          <span class="px-2.5 py-0.5 rounded-full bg-[#0f766e] text-white text-[11px] font-extrabold">50/50</span>
+          <h2 class="text-sm sm:text-base font-extrabold uppercase text-[#065f46]">👤 ምዝገባ በዓል ፅዕነት</h2>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#0f766e] text-white text-[11px] font-extrabold uppercase">50/50</span>
         </div>
         <form id="shipper-reg-form" novalidate class="p-4 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -341,18 +335,18 @@
               <input id="shipper-reg-fee-agree" type="checkbox" class="w-4 h-4 accent-[#065f46]" />
               <span>50/50 ክፍያ እስማማዕ እየ</span>
             </label>
-            <span class="cbe-pill">CBE 1000399839479 <button type="button" onclick="copyText('1000399839479')" class="underline">ኮፒ</button></span>
+            <span class="cbe-pill">CBE 1000399839479 <button type="button" onclick="copyText('1000399839479')" class="underline uppercase">ኮፒ</button></span>
           </div>
 
           <div id="shipper-form-error" class="hidden rounded-xl p-2.5 bg-red-50 border border-red-300 text-red-900 text-xs font-extrabold"><span id="shipper-form-error-text"></span></div>
           <div id="shipper-form-success" class="hidden rounded-xl p-2.5 bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs font-extrabold">✅ ተመዝጊቡ ኣሎ!</div>
-          <button id="submit-shipper-btn" type="button" onclick="handleRegisterShipper(event)" class="tap-btn w-full py-3 rounded-xl bg-[#0f766e] text-white font-extrabold text-sm">✅ <span id="submit-shipper-text">ተመዝገብ</span></button>
+          <button id="submit-shipper-btn" type="button" onclick="handleRegisterShipper(event)" class="tap-btn w-full py-3 rounded-xl bg-[#0f766e] text-white font-extrabold text-sm uppercase">✅ <span id="submit-shipper-text">ተመዝገብ</span></button>
         </form>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="text-xs sm:text-sm font-extrabold">ዝተመዝገቡ በዓል ፅዕነት</h3>
+          <h3 class="text-xs sm:text-sm font-extrabold uppercase">ዝተመዝገቡ በዓል ፅዕነት</h3>
           <span class="px-2.5 py-0.5 rounded-full bg-teal-50 text-[#0f766e] font-extrabold text-xs"><span id="total-shippers-stat">0</span></span>
         </div>
         <input id="search-shippers" type="search" oninput="renderShippers()" placeholder="🔍 ድለ..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold" />
@@ -362,7 +356,7 @@
     </section>
   </main>
 
-  <footer class="border-t border-slate-200 bg-white/80 py-2.5 px-4 text-center text-[11px] font-bold text-slate-500">
+  <footer class="border-t border-slate-200 bg-white/80 py-2.5 px-4 text-center text-[11px] font-bold uppercase text-slate-500">
     ኮብራ • መቐለ
   </footer>
 
@@ -423,10 +417,6 @@
       return findDriverByPhone(p) || allShippers.find((s) => normPhone(s.phone) === p) || null;
     }
 
-    function getCurrentDriverRecord() {
-      return findDriverByPhone(getSavedPhone());
-    }
-
     function getCurrentUserRecord() {
       return findUserByPhone(getSavedPhone());
     }
@@ -445,7 +435,7 @@
       const p = normPhone(val);
       if (p.length >= 9) {
         savePhone(p);
-        updateDriverStatusAndLock();
+        updateBlockedOverlay();
       }
     };
 
@@ -492,7 +482,7 @@
 
     window.promptUserPhoneCheck = function () {
       const p = prompt('ስልኪ ቁፅርኹም ኣእትዉ:', getSavedPhone());
-      if (p !== null) { savePhone(p); updateDriverStatusAndLock(); }
+      if (p !== null) { savePhone(p); updateBlockedOverlay(); }
     };
 
     function showToast(msg) {
@@ -537,10 +527,10 @@
         if (!sec || !btn) return;
         if (t === tab) {
           sec.classList.remove('hidden');
-          btn.className = 'tap-btn py-2 px-2 rounded-lg font-extrabold text-xs flex items-center justify-center gap-1 bg-white text-[#065f46] shadow-sm';
+          btn.className = 'tap-btn py-2 px-2 rounded-lg font-extrabold text-xs uppercase flex items-center justify-center gap-1 bg-white text-[#065f46] shadow-sm';
         } else {
           sec.classList.add('hidden');
-          btn.className = 'tap-btn py-2 px-2 rounded-lg font-extrabold text-xs flex items-center justify-center gap-1 text-emerald-100 hover:bg-emerald-800/60';
+          btn.className = 'tap-btn py-2 px-2 rounded-lg font-extrabold text-xs uppercase flex items-center justify-center gap-1 text-emerald-100 hover:bg-emerald-800/60';
         }
       });
     };
@@ -551,8 +541,8 @@
         const b = document.getElementById('board-' + k);
         if (!b) return;
         b.className = k === f
-          ? 'px-2.5 py-1 rounded-md text-xs font-extrabold bg-white text-[#065f46] shadow-sm'
-          : 'px-2.5 py-1 rounded-md text-xs font-extrabold text-slate-700';
+          ? 'px-2.5 py-1 rounded-md text-xs font-extrabold uppercase bg-white text-[#065f46] shadow-sm'
+          : 'px-2.5 py-1 rounded-md text-xs font-extrabold uppercase text-slate-700';
       });
       renderJobs();
     };
@@ -595,34 +585,17 @@
       showEl('job-form-error');
     }
 
-    // WARNING shown directly inside "በዓል መኪና" (Driver) section; BLOCK locks directly
-    function updateDriverStatusAndLock() {
-      const card = document.getElementById('driver-status-card');
-      const statusText = document.getElementById('driver-status-text');
+    // ONLY controls the full block overlay for the blocked user; NO header warning banner!
+    function updateBlockedOverlay() {
       const overlay = document.getElementById('blocked-overlay');
       const overlayReason = document.getElementById('blocked-overlay-reason');
-
-      const driverRec = getCurrentDriverRecord();
       const anyRec = getCurrentUserRecord();
 
       if (anyRec && anyRec.status === 'blocked') {
-        const reason = anyRec.blockReason || 'ብኣድሚን ተኣጊዱ';
-        overlayReason.textContent = reason;
+        overlayReason.textContent = anyRec.blockReason || 'ብኣድሚን ተኣጊዱ';
         overlay.classList.remove('hidden');
       } else {
         overlay.classList.add('hidden');
-      }
-
-      if (driverRec && driverRec.status === 'blocked') {
-        card.className = 'rounded-2xl border-2 border-red-500 bg-red-50 text-red-950 p-3.5 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2 shadow-sm';
-        statusText.textContent = `🚫 በዓል መኪና (${driverRec.name}) ታግዱ ኣሎ: ${driverRec.blockReason || 'ብኣድሚን ተኣጊዱ'}`;
-        card.classList.remove('hidden');
-      } else if (driverRec && (driverRec.status === 'warning' || Number(driverRec.warningCount || 0) > 0)) {
-        card.className = 'rounded-2xl border-2 border-amber-500 bg-amber-50 text-amber-950 p-3.5 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2 shadow-sm';
-        statusText.textContent = `⚠️ መጠንቀቕታ (${driverRec.warningCount || 1}) ንበዓል መኪና (${driverRec.name}): ${driverRec.blockReason || 'ክፍያ/ስርዓት ኣረጋግፁ'}`;
-        card.classList.remove('hidden');
-      } else {
-        card.classList.add('hidden');
       }
     }
 
@@ -671,16 +644,16 @@
         allDrivers = dedupeDrivers(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
         updateCityFilterDropdown();
         renderDrivers();
-        updateDriverStatusAndLock();
+        updateBlockedOverlay();
       });
       onSnapshot(shippersColRef, (snap) => {
         allShippers = dedupeShippers(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
         renderShippers();
-        updateDriverStatusAndLock();
+        updateBlockedOverlay();
       });
       onSnapshot(eventsColRef, (snap) => {
         allEvents = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-        updateDriverStatusAndLock();
+        updateBlockedOverlay();
       });
     }
 
@@ -697,7 +670,7 @@
 
       if (isCurrentUserBlocked() || isPhoneBlocked(phone)) {
         savePhone(phone);
-        updateDriverStatusAndLock();
+        updateBlockedOverlay();
         return showJobError('🚫 መለያኹም ታግዱ ኣሎ! ሓድሽ ፅዕነት ክትልእኹ ኣይትኽእሉን።');
       }
       if (!selectedJobVehicle || !selectedJobLoad || !finalCity || !pickup || !dropoff || !name || !phone) {
@@ -736,7 +709,7 @@
     };
 
     window.toggleClaimBox = function (jobId) {
-      if (isCurrentUserBlocked()) { updateDriverStatusAndLock(); return showToast('🚫 መለያኹም ታግዱ ኣሎ።'); }
+      if (isCurrentUserBlocked()) { updateBlockedOverlay(); return showToast('🚫 መለያኹም ታግዱ ኣሎ።'); }
       const box = document.getElementById('claim-box-' + jobId);
       if (!box) return;
       box.classList.toggle('hidden');
@@ -753,7 +726,7 @@
 
       if (isCurrentUserBlocked() || isPhoneBlocked(driverPhone)) {
         savePhone(driverPhone);
-        updateDriverStatusAndLock();
+        updateBlockedOverlay();
         if (errEl) { errEl.textContent = '🚫 መለያኹም ታግዱ ኣሎ።'; errEl.classList.remove('hidden'); }
         return showToast('🚫 መለያኹም ታግዱ ኣሎ።');
       }
@@ -783,7 +756,7 @@
     };
 
     window.submitAgreement = async function (jobId, decision) {
-      if (isCurrentUserBlocked()) { updateDriverStatusAndLock(); return showToast('🚫 መለያኹም ታግዱ ኣሎ።'); }
+      if (isCurrentUserBlocked()) { updateBlockedOverlay(); return showToast('🚫 መለያኹም ታግዱ ኣሎ።'); }
       const isAgreed = decision === 'agreed';
       const labelText = isAgreed ? 'ተስማሚዕና' : 'ኣይተስማዕናን';
       const job = allJobs.find((j) => j.id === jobId) || {};
@@ -838,7 +811,7 @@
         return `
           <article class="bg-white rounded-2xl border border-slate-200 p-3.5 space-y-2.5 ${job.id === newlyAddedJobId ? 'highlight-new-job' : ''}">
             <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <div class="flex flex-wrap items-center gap-1.5 text-xs font-extrabold">
+              <div class="flex flex-wrap items-center gap-1.5 text-xs font-extrabold uppercase">
                 <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#065f46]">${esc(job.vehicleIcon || '🚛')} ${esc(job.vehicle)}</span>
                 <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-800">${esc(job.city || '')}</span>
                 <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">${dFee} ብር</span>
@@ -857,7 +830,7 @@
               <span class="text-slate-400">🔒 ብኣድሚን</span>
             </div>
 
-            <button type="button" onclick="toggleClaimBox('${esc(job.id)}')" class="tap-btn w-full py-2 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white font-extrabold text-xs">🙋 ኣነ ክወስዶ እየ</button>
+            <button type="button" onclick="toggleClaimBox('${esc(job.id)}')" class="tap-btn w-full py-2 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white font-extrabold text-xs uppercase">🙋 ኣነ ክወስዶ እየ</button>
             <div id="claim-box-${esc(job.id)}" class="hidden p-2.5 rounded-xl bg-slate-50 border border-amber-300 space-y-2">
               <div class="grid grid-cols-2 gap-1.5">
                 <input id="claim-name-${esc(job.id)}" type="text" placeholder="ስም *" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
@@ -865,12 +838,12 @@
               </div>
               <input id="claim-note-${esc(job.id)}" type="text" placeholder="መልእኽቲ" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
               <p id="claim-error-${esc(job.id)}" class="hidden text-[11px] font-extrabold text-red-700"></p>
-              <button type="button" onclick="submitClaim('${esc(job.id)}')" class="w-full py-2 rounded-lg bg-[#065f46] text-white font-extrabold text-xs">ላክ</button>
+              <button type="button" onclick="submitClaim('${esc(job.id)}')" class="w-full py-2 rounded-lg bg-[#065f46] text-white font-extrabold text-xs uppercase">ላክ</button>
             </div>
 
             ${hasClaims ? `<div class="grid grid-cols-2 gap-1.5">
-              <button type="button" onclick="submitAgreement('${esc(job.id)}', 'agreed')" class="py-2 rounded-lg bg-[#065f46] text-white font-extrabold text-xs">✅ ተስማሚዕና</button>
-              <button type="button" onclick="submitAgreement('${esc(job.id)}', 'disagreed')" class="py-2 rounded-lg bg-red-600 text-white font-extrabold text-xs">❌ ኣይተስማዕናን</button>
+              <button type="button" onclick="submitAgreement('${esc(job.id)}', 'agreed')" class="py-2 rounded-lg bg-[#065f46] text-white font-extrabold text-xs uppercase">✅ ተስማሚዕና</button>
+              <button type="button" onclick="submitAgreement('${esc(job.id)}', 'disagreed')" class="py-2 rounded-lg bg-red-600 text-white font-extrabold text-xs uppercase">❌ ኣይተስማዕናን</button>
             </div>` : ''}
             ${statusBadge}
             ${claims.length ? `<div class="pt-1.5 border-t border-slate-100 space-y-1">${claims.map((c, i) => `<div class="bg-amber-50 rounded-lg px-2.5 py-1 flex justify-between text-[11px] font-extrabold"><span>#${i + 1} ${esc(c.name)}</span><span>🔒</span></div>`).join('')}</div>` : ''}
@@ -892,7 +865,7 @@
 
       if (isCurrentUserBlocked() || isPhoneBlocked(phone)) {
         savePhone(phone);
-        updateDriverStatusAndLock();
+        updateBlockedOverlay();
         document.getElementById('driver-form-error-text').textContent = '🚫 እዚ ስልኪ ቁፅሪ ታግዱ ኣሎ!';
         return showEl('driver-form-error');
       }
@@ -926,8 +899,8 @@
       const vCounts = Object.fromEntries(ALL_VEHICLES.map((v) => [v, 0]));
       const cCounts = Object.fromEntries(BASE_CITIES.map((c) => [c, 0]));
       allDrivers.forEach((d) => { if (d.vehicle) vCounts[d.vehicle] = (vCounts[d.vehicle] || 0) + 1; if (d.city) cCounts[d.city] = (cCounts[d.city] || 0) + 1; });
-      document.getElementById('fleet-vehicle-stats').innerHTML = ALL_VEHICLES.map((v) => `<div class="rounded-xl bg-slate-50 border p-2 text-center"><div class="text-base">${VEHICLE_ICONS[v]}</div><div class="text-[10px] font-extrabold truncate">${esc(v)}</div><div class="text-xs font-extrabold text-[#065f46]">${vCounts[v]}</div></div>`).join('');
-      document.getElementById('fleet-city-stats').innerHTML = Object.keys(cCounts).map((c) => `<span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[10px] font-extrabold">${esc(c)}: ${cCounts[c]}</span>`).join('');
+      document.getElementById('fleet-vehicle-stats').innerHTML = ALL_VEHICLES.map((v) => `<div class="rounded-xl bg-slate-50 border p-2 text-center"><div class="text-base">${VEHICLE_ICONS[v]}</div><div class="text-[10px] font-extrabold uppercase truncate">${esc(v)}</div><div class="text-xs font-extrabold text-[#065f46]">${vCounts[v]}</div></div>`).join('');
+      document.getElementById('fleet-city-stats').innerHTML = Object.keys(cCounts).map((c) => `<span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[10px] font-extrabold uppercase">${esc(c)}: ${cCounts[c]}</span>`).join('');
 
       const q = normText(document.getElementById('search-drivers')?.value || '');
       const filtered = allDrivers.filter((d) => !q || normText(d.name).includes(q) || normPhone(d.phone).includes(q) || normText(d.plate).includes(q) || normText(d.city).includes(q));
@@ -935,13 +908,17 @@
       if (!filtered.length) { emptyEl.classList.remove('hidden'); listEl.innerHTML = ''; return; }
       emptyEl.classList.add('hidden');
       listEl.innerHTML = filtered.map((d, idx) => `
-        <div class="rounded-xl border ${d.status === 'blocked' ? 'border-red-300 bg-red-50/40' : d.status === 'warning' ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-slate-50'} p-2.5 flex items-center justify-between gap-2 text-xs">
+        <div class="rounded-xl border ${d.status === 'blocked' ? 'border-red-400 bg-red-50/60' : d.status === 'warning' || Number(d.warningCount || 0) > 0 ? 'border-amber-400 bg-amber-50/60' : 'border-slate-200 bg-slate-50'} p-2.5 flex items-center justify-between gap-2 text-xs">
           <div class="min-w-0">
             <div class="font-extrabold truncate">${idx + 1}. ${esc(d.name)} • ${esc(d.vehicle)}</div>
             <div class="text-[11px] font-bold text-slate-500 truncate">${esc(d.city)} • ${esc(d.plate)}</div>
-            ${d.status === 'warning' || d.status === 'blocked' ? `<div class="text-[10px] font-extrabold ${d.status === 'blocked' ? 'text-red-700' : 'text-amber-800'} truncate">${esc(d.blockReason || (d.status === 'blocked' ? 'ታጊዱ' : 'መጠንቀቕታ'))}</div>` : ''}
+            ${d.status === 'blocked'
+              ? `<div class="text-[10px] font-extrabold text-red-700 truncate">🚫 ${esc(d.blockReason || 'ታጊዱ ኣሎ')}</div>`
+              : (d.status === 'warning' || Number(d.warningCount || 0) > 0)
+                ? `<div class="text-[10px] font-extrabold text-amber-900 truncate">⚠️ (${d.warningCount || 1}) ${esc(d.blockReason || 'ክፍያ/ስርዓት ኣረጋግፁ')}</div>`
+                : ''}
           </div>
-          <span class="px-2 py-0.5 rounded ${d.status === 'blocked' ? 'bg-red-100 text-red-800' : d.status === 'warning' ? 'bg-amber-100 text-amber-900' : 'bg-slate-200'} text-[10px] font-extrabold shrink-0">${d.status === 'blocked' ? '🚫 ታጊዱ' : d.status === 'warning' ? '⚠️ መጠንቀቕታ' : '🔒'}</span>
+          <span class="px-2 py-0.5 rounded uppercase ${d.status === 'blocked' ? 'bg-red-100 text-red-800' : (d.status === 'warning' || Number(d.warningCount || 0) > 0) ? 'bg-amber-200 text-amber-950' : 'bg-slate-200'} text-[10px] font-extrabold shrink-0">${d.status === 'blocked' ? '🚫 ታጊዱ' : (d.status === 'warning' || Number(d.warningCount || 0) > 0) ? `⚠️ ${d.warningCount || 1}` : '🔒'}</span>
         </div>
       `).join('');
     };
@@ -958,7 +935,7 @@
 
       if (isCurrentUserBlocked() || isPhoneBlocked(phone)) {
         savePhone(phone);
-        updateDriverStatusAndLock();
+        updateBlockedOverlay();
         document.getElementById('shipper-form-error-text').textContent = '🚫 እዚ ስልኪ ቁፅሪ ታግዱ ኣሎ!';
         return showEl('shipper-form-error');
       }
@@ -998,7 +975,7 @@
             <div class="font-extrabold truncate">${idx + 1}. ${esc(s.name)}</div>
             <div class="text-[11px] font-bold text-slate-500 truncate">${esc(s.city)} • ${esc(s.address || '')}</div>
           </div>
-          <span class="px-2 py-0.5 rounded ${s.status === 'blocked' ? 'bg-red-100 text-red-800' : s.status === 'warning' ? 'bg-amber-100 text-amber-900' : 'bg-teal-100 text-teal-900'} text-[10px] font-extrabold shrink-0">${s.status === 'blocked' ? '🚫 ታጊዱ' : s.status === 'warning' ? '⚠️ መጠንቀቕታ' : '50/50'}</span>
+          <span class="px-2 py-0.5 rounded uppercase ${s.status === 'blocked' ? 'bg-red-100 text-red-800' : s.status === 'warning' ? 'bg-amber-100 text-amber-900' : 'bg-teal-100 text-teal-900'} text-[10px] font-extrabold shrink-0">${s.status === 'blocked' ? '🚫 ታጊዱ' : s.status === 'warning' ? '⚠️ መጠንቀቕታ' : '50/50'}</span>
         </div>
       `).join('');
     };
